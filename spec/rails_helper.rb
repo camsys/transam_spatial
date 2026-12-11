@@ -35,6 +35,9 @@ Dir[TransamSpatial::Engine.root.join("spec/support/**/*.rb")].each { |f| require
 ActiveRecord::Migration.maintain_test_schema!
 
 RSpec.configure do |config|
+  # Roll back each example's data, as transam_core and transam_transit do
+  config.use_transactional_fixtures = true
+
   config.include FactoryBot::Syntax::Methods
   config.include Devise::Test::ControllerHelpers, :type => :controller
 

@@ -31,9 +31,6 @@ FactoryBot.define do
 
   trait :transit_service_vehicle do
     transam_support_vehicle
-    after :initialize do |vehicle|
-      vehicle.serial_number = "ABC123"
-    end
     fta_asset_category_id { 2 }
     fta_asset_class_id { 5 }
     fta_type_id { 1 }
@@ -59,7 +56,9 @@ FactoryBot.define do
   factory :service_vehicle do
     transit_service_vehicle
     manufacture_year { 1.year.ago }
-    serial_number { 'ABC123' }
+    # ServiceVehicle#serial_number_unique_with_exceptions requires a unique serial.
+    # Class 5 is not "Buses (Rubber Tire Vehicles)", so the VIN shape check is off.
+    sequence(:serial_number) { |n| "SPATIALSVC#{n}" }
     manufacturer_id { 1 }
     manufacturer_model_id { 1 }
     fuel_type_id { 18 }

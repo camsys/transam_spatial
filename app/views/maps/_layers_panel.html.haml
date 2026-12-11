@@ -8,7 +8,7 @@
 
   mappable_asset_type_ids = [] 
   AssetType.active.each do |type|
-    asset_class = type.class_name.try(:constantize)
+    asset_class = type.class_name.try(:safe_constantize)
     if asset_class && asset_class.respond_to?(:_geolocatable_geometry_attribute_name)
       mappable_asset_type_ids << type.id
     end
